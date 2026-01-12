@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { HashRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Category from "./pages/Category";
 import RecipeDetail from "./pages/RecipeDetail";
@@ -10,16 +10,16 @@ import { FavoritesProvider } from "./context/FavoritesContext";
 function App() {
   return (
     <FavoritesProvider>
-      <BrowserRouter>
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/category/:name" element={<Category />} />
-          <Route path="/recipe/:id" element={<RecipeDetail />} />
-          <Route path="/favorites" element={<Favorites />} />
-          <Route path="/search" element={<Search />} />
-        </Routes>
-      </BrowserRouter>
+     <HashRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/category/:name" element={<Category />} />
+        <Route path="/recipe/:id" element={<RecipeDetail />} />
+        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/search" element={<Search />} />
+      </Routes>
+    </HashRouter>
     </FavoritesProvider>
   );
 }
